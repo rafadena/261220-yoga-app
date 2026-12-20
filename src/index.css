@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+/* Colour tokens switch with the system light/dark setting, so components use
+   one class (bg-card, text-muted…) and get both modes. */
+:root {
+  --paper: #f6f3ee;
+  --card: #fffdf9;
+  --line: #e4ddd2;
+  --ink: #2b2a27;
+  --muted: #6b675f;
+  --accent: #4f7255;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2ebe1;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1b19;
+    --card: #272623;
+    --line: #3b3934;
+    --ink: #ece8e1;
+    --muted: #a9a498;
+    --accent: #a3c6a7;
+    --accent-ink: #1c1b19;
+    --accent-soft: #2f3b31;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  overscroll-behavior-y: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}

@@ -1,0 +1,9 @@
+{
+  "playlists": [
+    { "id": "PASTE_RESTORATIVE_PLAYLIST_ID", "theme": "restorative" },
+    { "id": "PASTE_FLOW_PLAYLIST_ID", "theme": "flow" },
+    { "id": "PASTE_YIN_PLAYLIST_ID", "theme": "yin" },
+    { "id": "PASTE_MEDITATION_PLAYLIST_ID", "theme": "meditation" },
+    { "id": "PASTE_STRENGTH_PLAYLIST_ID", "theme": "strength" }
+  ]
+}

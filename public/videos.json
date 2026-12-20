@@ -1,0 +1,181 @@
+{
+  "generatedAt": "2026-12-20T00:00:00.000Z",
+  "source": "sample",
+  "videos": [
+    {
+      "id": "sample-01",
+      "title": "Gentle Evening Unwind",
+      "channel": "Sample data",
+      "durationSec": 1500,
+      "thumbnail": null,
+      "themes": [
+        "restorative",
+        "evening"
+      ],
+      "addedAt": "2026-12-01T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-02",
+      "title": "Supported Hip Release with Bolster",
+      "channel": "Sample data",
+      "durationSec": 2340,
+      "thumbnail": null,
+      "themes": [
+        "restorative"
+      ],
+      "addedAt": "2026-11-28T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-03",
+      "title": "Legs Up the Wall Reset",
+      "channel": "Sample data",
+      "durationSec": 540,
+      "thumbnail": null,
+      "themes": [
+        "restorative"
+      ],
+      "addedAt": "2026-11-25T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-04",
+      "title": "Morning Sun Flow",
+      "channel": "Sample data",
+      "durationSec": 1260,
+      "thumbnail": null,
+      "themes": [
+        "flow",
+        "morning"
+      ],
+      "addedAt": "2026-11-22T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-05",
+      "title": "Full Body Vinyasa",
+      "channel": "Sample data",
+      "durationSec": 2700,
+      "thumbnail": null,
+      "themes": [
+        "flow"
+      ],
+      "addedAt": "2026-11-19T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-06",
+      "title": "Quick Desk Break Flow",
+      "channel": "Sample data",
+      "durationSec": 480,
+      "thumbnail": null,
+      "themes": [
+        "flow"
+      ],
+      "addedAt": "2026-11-16T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-07",
+      "title": "Strong Standing Sequence",
+      "channel": "Sample data",
+      "durationSec": 1980,
+      "thumbnail": null,
+      "themes": [
+        "strength",
+        "flow"
+      ],
+      "addedAt": "2026-11-13T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-08",
+      "title": "Core and Balance",
+      "channel": "Sample data",
+      "durationSec": 1200,
+      "thumbnail": null,
+      "themes": [
+        "strength"
+      ],
+      "addedAt": "2026-11-10T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-09",
+      "title": "Deep Yin for Hips and Spine",
+      "channel": "Sample data",
+      "durationSec": 3600,
+      "thumbnail": null,
+      "themes": [
+        "yin",
+        "restorative"
+      ],
+      "addedAt": "2026-11-07T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-10",
+      "title": "Yin for Tired Shoulders",
+      "channel": "Sample data",
+      "durationSec": 1800,
+      "thumbnail": null,
+      "themes": [
+        "yin"
+      ],
+      "addedAt": "2026-11-04T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-11",
+      "title": "Body Scan Meditation",
+      "channel": "Sample data",
+      "durationSec": 900,
+      "thumbnail": null,
+      "themes": [
+        "meditation",
+        "evening"
+      ],
+      "addedAt": "2026-11-01T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-12",
+      "title": "Five-Minute Breath Reset",
+      "channel": "Sample data",
+      "durationSec": 300,
+      "thumbnail": null,
+      "themes": [
+        "meditation"
+      ],
+      "addedAt": "2026-10-29T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-13",
+      "title": "Yoga Nidra for Deep Rest",
+      "channel": "Sample data",
+      "durationSec": 2520,
+      "thumbnail": null,
+      "themes": [
+        "meditation",
+        "restorative"
+      ],
+      "addedAt": "2026-10-26T09:00:00.000Z",
+      "embeddable": true
+    },
+    {
+      "id": "sample-14",
+      "title": "Long Slow Sunday Practice",
+      "channel": "Sample data",
+      "durationSec": 4500,
+      "thumbnail": null,
+      "themes": [
+        "flow",
+        "yin"
+      ],
+      "addedAt": "2026-10-23T09:00:00.000Z",
+      "embeddable": true
+    }
+  ]
+}

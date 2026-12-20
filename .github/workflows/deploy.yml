@@ -1,0 +1,56 @@
+name: Sync videos and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *' # nightly, picks up videos you added to the playlists
+  workflow_dispatch: # "Run workflow" button for an immediate refresh
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+      # Overwrites public/videos.json with your real playlists. Without the
+      # secret the site deploys with sample data. With the secret, an API
+      # error fails the run, so a broken sync never replaces a working site.
+      - name: Sync YouTube playlists
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: |
+          if [ -n "$YT_API_KEY" ]; then npm run sync; else echo "::warning::YT_API_KEY secret not set, deploying sample data"; fi
+
+      - name: Build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+        run: npx vite build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
