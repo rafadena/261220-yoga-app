@@ -39,7 +39,7 @@ export function QuickPick({ videos }: { videos: Video[] }) {
         <div className="mt-3" aria-live="polite">
           {pick ? (
             <div className="flex items-center gap-3 rounded-xl bg-card p-2">
-              <Thumb src={pick.thumbnail} themes={pick.themes} className="aspect-video w-24 shrink-0 rounded-lg" />
+              <Thumb src={pick.thumbnail} className="aspect-video w-24 shrink-0 rounded-lg" />
               <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 text-[14px] leading-snug font-medium text-ink">{pick.title}</p>
                 <p className="text-[13px] text-muted">{formatMinutes(pick.durationSec)}</p>

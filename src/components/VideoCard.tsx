@@ -3,7 +3,7 @@ import { relativeDay } from '../data/stats';
 import type { Video } from '../data/types';
 import { navigate } from '../router';
 import { toggleFavourite } from '../state/user';
-import { HeartIcon, ThemeTag, Thumb } from './ui';
+import { HeartIcon, ThemeTags, Thumb } from './ui';
 
 export function VideoCard({
   video,
@@ -23,7 +23,7 @@ export function VideoCard({
         aria-label={`Play ${video.title}, ${formatClock(video.durationSec)}`}
       >
         <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-xl">
-          <Thumb src={video.thumbnail} themes={video.themes} className="size-full" />
+          <Thumb src={video.thumbnail} className="size-full" />
           <span className="absolute right-1.5 bottom-1.5 rounded-md bg-black/70 px-1.5 py-0.5 text-[12px] font-medium text-white tabular-nums">
             {formatClock(video.durationSec)}
           </span>
@@ -31,10 +31,8 @@ export function VideoCard({
         <div className="flex min-w-0 flex-1 flex-col py-0.5 pr-8">
           <h3 className="line-clamp-2 text-[15px] leading-snug font-medium text-ink">{video.title}</h3>
           <p className="mt-0.5 truncate text-[13px] text-muted">{video.channel}</p>
-          <div className="mt-auto flex flex-wrap gap-x-2.5 pt-1">
-            {video.themes.map((t) => (
-              <ThemeTag key={t} theme={t} />
-            ))}
+          <div className="mt-auto pt-1">
+            <ThemeTags themes={video.themes} />
           </div>
           {lastPlayed !== undefined && (
             <p className="mt-0.5 text-[12px] text-muted">
@@ -49,7 +47,7 @@ export function VideoCard({
         aria-pressed={favourite}
         aria-label={favourite ? 'Remove from favourites' : 'Add to favourites'}
         className={`absolute top-1.5 right-1.5 grid size-10 place-items-center rounded-full ${
-          favourite ? 'text-[#c4655a]' : 'text-muted/60'
+          favourite ? 'text-link' : 'text-muted/60'
         }`}
       >
         <HeartIcon filled={favourite} />

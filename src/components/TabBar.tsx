@@ -19,7 +19,7 @@ export function TabBar({ route }: { route: Route }) {
               onClick={() => navigate(t.path)}
               aria-current={active ? 'page' : undefined}
               className={`flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
-                active ? 'text-accent' : 'text-muted'
+                active ? 'text-link' : 'text-muted'
               }`}
             >
               <svg viewBox="0 0 24 24" className="size-6" aria-hidden>

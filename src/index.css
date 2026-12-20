@@ -3,26 +3,32 @@
 /* Colour tokens switch with the system light/dark setting, so components use
    one class (bg-card, text-muted…) and get both modes. */
 :root {
-  --paper: #f6f3ee;
-  --card: #fffdf9;
-  --line: #e4ddd2;
-  --ink: #2b2a27;
-  --muted: #6b675f;
-  --accent: #4f7255;
+  /* Hyperlink blue, white and black */
+  --paper: #ffffff;
+  --card: #ffffff;
+  --line: #e3e3e3;
+  --ink: #000000;
+  --muted: #5c5c5c;
+  /* Filled buttons and selected chips (white text on it) */
+  --accent: #0000ee;
   --accent-ink: #ffffff;
-  --accent-soft: #e2ebe1;
+  --accent-soft: #eef0ff;
+  /* Blue text and icons on the page background */
+  --link: #0000ee;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #1c1b19;
-    --card: #272623;
-    --line: #3b3934;
-    --ink: #ece8e1;
-    --muted: #a9a498;
-    --accent: #a3c6a7;
-    --accent-ink: #1c1b19;
-    --accent-soft: #2f3b31;
+    --paper: #000000;
+    --card: #0f0f0f;
+    --line: #2a2a2a;
+    --ink: #ffffff;
+    --muted: #a3a3a3;
+    /* #0000ee is too dark on black (2.2:1), so dark mode lifts the blue */
+    --accent: #1f2fff;
+    --accent-ink: #ffffff;
+    --accent-soft: #0b1033;
+    --link: #7b8cff;
     color-scheme: dark;
   }
 }
@@ -36,7 +42,8 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --color-link: var(--link);
+  --font-sans: 'Syne Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 html {

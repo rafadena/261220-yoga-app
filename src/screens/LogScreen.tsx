@@ -26,7 +26,7 @@ export function LogScreen({ library }: { library: Library }) {
 
   return (
     <div className="mx-auto max-w-xl px-4 pt-6 pb-28">
-      <h1 className="text-[28px] font-bold tracking-tight text-ink">Log</h1>
+      <h1 className="text-[30px] font-extrabold tracking-tight text-ink">Log</h1>
 
       <div className="mt-4 grid grid-cols-3 gap-2">
         <Stat value={streak} label="day streak" />
@@ -91,7 +91,7 @@ export function LogScreen({ library }: { library: Library }) {
             {hidden.map((v) => (
               <li key={v.id} className="flex items-center gap-3 py-2 pr-2 pl-3.5">
                 <p className="min-w-0 flex-1 truncate text-[15px] text-ink">{v.title}</p>
-                <button type="button" onClick={() => toggleHidden(v.id)} className="h-9 px-2 text-[14px] font-semibold text-accent">
+                <button type="button" onClick={() => toggleHidden(v.id)} className="h-9 px-2 text-[14px] font-semibold text-link">
                   Unhide
                 </button>
               </li>

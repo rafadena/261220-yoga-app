@@ -1,69 +1,46 @@
 import type { ReactNode } from 'react';
-import { themeColor, themeLabel } from '../data/themes';
+import { themeLabel } from '../data/themes';
 
 export function Chip({
   selected,
   onClick,
   children,
-  dot,
 }: {
   selected: boolean;
   onClick: () => void;
   children: ReactNode;
-  dot?: string;
 }) {
   return (
     <button
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[15px] transition-colors ${
+      className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[15px] font-medium transition-colors ${
         selected
           ? 'border-accent bg-accent text-accent-ink'
           : 'border-line bg-card text-ink active:bg-accent-soft'
       }`}
     >
-      {dot && (
-        <span
-          aria-hidden
-          className="size-2 rounded-full"
-          style={{ background: dot, boxShadow: selected ? '0 0 0 1.5px var(--card)' : undefined }}
-        />
-      )}
       {children}
     </button>
   );
 }
 
-export function ThemeTag({ theme }: { theme: string }) {
-  return (
-    <span className="inline-flex items-center gap-1 text-[13px] text-muted">
-      <span aria-hidden className="size-1.5 rounded-full" style={{ background: themeColor(theme) }} />
-      {themeLabel(theme)}
-    </span>
-  );
+/** "Stress relief · Evening" */
+export function ThemeTags({ themes }: { themes: string[] }) {
+  return <p className="text-[13px] text-muted">{themes.map(themeLabel).join(' · ')}</p>;
 }
 
-/** Thumbnail, or a soft gradient in the video's theme colours when there is none */
-export function Thumb({
-  src,
-  themes,
-  className = '',
-}: {
-  src: string | null;
-  themes: string[];
-  className?: string;
-}) {
+/** Thumbnail, or a blue gradient when there is none (sample data) */
+export function Thumb({ src, className = '' }: { src: string | null; className?: string }) {
   if (src) {
     return <img src={src} alt="" loading="lazy" className={`object-cover ${className}`} />;
   }
-  const a = themeColor(themes[0] ?? '');
-  const b = themeColor(themes[1] ?? themes[0] ?? '');
   return (
     <div
       aria-hidden
       className={className}
-      style={{ background: `linear-gradient(135deg, ${a}cc, ${b}66)` }}
+      style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-soft))' }}
     />
   );
 }

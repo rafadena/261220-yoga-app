@@ -10,7 +10,7 @@ import {
   sortVideos,
   type SortKey,
 } from '../data/library';
-import { themeColor, themeLabel } from '../data/themes';
+import { themeLabel } from '../data/themes';
 import type { Library } from '../data/types';
 import { QuickPick } from '../components/QuickPick';
 import { VideoCard } from '../components/VideoCard';
@@ -36,7 +36,7 @@ export function LibraryScreen({ library }: { library: Library }) {
   return (
     <div className="mx-auto max-w-xl px-4 pt-4 pb-28">
       <header className="flex items-baseline justify-between pt-2">
-        <h1 className="text-[28px] font-bold tracking-tight text-ink">Practice</h1>
+        <h1 className="text-[30px] font-extrabold tracking-tight text-ink">Practice</h1>
         <span className="text-[14px] text-muted tabular-nums">
           {sorted.length} of {library.videos.length - user.hidden.length} videos
         </span>
@@ -56,7 +56,7 @@ export function LibraryScreen({ library }: { library: Library }) {
       <section aria-label="Filters" className="mt-5 space-y-2.5">
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
           {themes.map((t) => (
-            <Chip key={t} selected={filters.themes.includes(t)} onClick={() => toggleThemeFilter(t)} dot={themeColor(t)}>
+            <Chip key={t} selected={filters.themes.includes(t)} onClick={() => toggleThemeFilter(t)}>
               {themeLabel(t)}
             </Chip>
           ))}

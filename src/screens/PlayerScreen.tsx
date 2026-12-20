@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { formatClock } from '../data/library';
 import type { Library } from '../data/types';
 import { YouTubePlayer, type PlayerProblem } from '../components/YouTubePlayer';
-import { BackIcon, HeartIcon, ThemeTag, Thumb } from '../components/ui';
+import { BackIcon, HeartIcon, ThemeTags, Thumb } from '../components/ui';
 import { goBack } from '../router';
 import { markDone, toggleFavourite, toggleHidden, userStore } from '../state/user';
 
@@ -24,7 +24,7 @@ export function PlayerScreen({ library, id }: { library: Library; id: string }) 
     return (
       <div className="mx-auto max-w-xl p-6 text-center">
         <p className="text-muted">This video is no longer in your library.</p>
-        <button type="button" onClick={goBack} className="mt-4 font-semibold text-accent">
+        <button type="button" onClick={goBack} className="mt-4 font-semibold text-link">
           Back to practice
         </button>
       </div>
@@ -44,7 +44,7 @@ export function PlayerScreen({ library, id }: { library: Library; id: string }) 
   return (
     <div className="mx-auto max-w-xl pb-10">
       <div className="flex h-12 items-center px-1">
-        <button type="button" onClick={goBack} className="flex h-11 items-center gap-0.5 px-2 text-[17px] text-accent">
+        <button type="button" onClick={goBack} className="flex h-11 items-center gap-0.5 px-2 text-[17px] text-link">
           <BackIcon /> Practice
         </button>
       </div>
@@ -52,7 +52,7 @@ export function PlayerScreen({ library, id }: { library: Library; id: string }) 
       <div className="relative aspect-video w-full overflow-hidden bg-black sm:rounded-2xl">
         {isSample ? (
           <div className="relative size-full">
-            <Thumb src={null} themes={video.themes} className="absolute inset-0" />
+            <Thumb src={null} className="absolute inset-0" />
             <p className="absolute inset-0 grid place-items-center px-8 text-center text-[15px] font-medium text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.5)]">
               Sample video. Sync your playlists to play real videos here.
             </p>
@@ -78,10 +78,8 @@ export function PlayerScreen({ library, id }: { library: Library; id: string }) 
         <p className="mt-1 text-[14px] text-muted">
           {video.channel} · <span className="tabular-nums">{formatClock(video.durationSec)}</span>
         </p>
-        <div className="mt-2 flex flex-wrap gap-x-3">
-          {video.themes.map((t) => (
-            <ThemeTag key={t} theme={t} />
-          ))}
+        <div className="mt-2">
+          <ThemeTags themes={video.themes} />
         </div>
 
         <div className="mt-6 grid grid-cols-[1fr_auto] gap-2">
@@ -98,7 +96,7 @@ export function PlayerScreen({ library, id }: { library: Library; id: string }) 
             onClick={() => toggleFavourite(video.id)}
             aria-pressed={favourite}
             aria-label={favourite ? 'Remove from favourites' : 'Add to favourites'}
-            className={`grid size-12 place-items-center rounded-xl border border-line bg-card ${favourite ? 'text-[#c4655a]' : 'text-muted'}`}
+            className={`grid size-12 place-items-center rounded-xl border border-line bg-card ${favourite ? 'text-link' : 'text-muted'}`}
           >
             <HeartIcon filled={favourite} />
           </button>

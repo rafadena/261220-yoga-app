@@ -23,7 +23,7 @@ export default function App() {
         <div>
           <p className="text-ink">Couldn’t load your video list.</p>
           <p className="mt-1 text-[14px] text-muted">{state.message}</p>
-          <button type="button" onClick={() => location.reload()} className="mt-4 font-semibold text-accent">
+          <button type="button" onClick={() => location.reload()} className="mt-4 font-semibold text-link">
             Try again
           </button>
         </div>
