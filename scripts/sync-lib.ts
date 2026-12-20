@@ -4,8 +4,52 @@ import type { Video } from '../src/data/types';
 export interface PlaylistConfig {
   /** Playlist ID, the "PL…" part of youtube.com/playlist?list=PL… */
   id: string;
-  /** Theme slug every video in this playlist gets, e.g. "restorative" */
-  theme: string;
+  /**
+   * Theme slug every video in this playlist gets, e.g. "restorative".
+   * Omitted: worked out from the playlist's title by themeFromTitle().
+   */
+  theme?: string;
+}
+
+/**
+ * Accepts a bare playlist ID or any YouTube playlist URL
+ * (youtube.com/playlist?list=…&si=…, youtu.be links, watch?v=…&list=…).
+ */
+export function playlistIdFrom(input: string): string {
+  const text = input.trim();
+  if (/^https?:\/\//i.test(text)) {
+    const list = new URL(text).searchParams.get('list');
+    if (!list) throw new Error(`No playlist ID ("list=") in ${text}`);
+    return list;
+  }
+  return text;
+}
+
+/** Keyword → theme, checked in order: the first match wins. */
+const TITLE_KEYWORDS: [RegExp, string][] = [
+  [/restor/i, 'restorative'],
+  [/\byin\b/i, 'yin'],
+  [/nidra|meditat/i, 'meditation'],
+  [/breath|pranayama/i, 'breathwork'],
+  [/vinyasa/i, 'vinyasa'],
+  [/\bflows?\b/i, 'flow'],
+  [/strength|power|\bcore\b|sculpt/i, 'strength'],
+  [/stretch|mobility|flexib/i, 'stretch'],
+  [/morning|wake/i, 'morning'],
+  [/evening|bedtime|sleep|night/i, 'evening'],
+];
+
+/** "Yoga · Gentle Restorative 🌙" → "restorative"; unknown titles become a slug. */
+export function themeFromTitle(title: string): string {
+  for (const [re, theme] of TITLE_KEYWORDS) if (re.test(title)) return theme;
+  const slug = title
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\byoga\b/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return slug || 'other';
 }
 
 /** ISO-8601 duration from the YouTube API ("PT1H2M3S", "P1DT2H") → seconds */
@@ -78,12 +122,13 @@ export function validateConfig(raw: unknown): PlaylistConfig[] {
     throw new Error('playlists.config.json needs a non-empty "playlists" array');
   }
   return list.map((p, i) => {
-    const { id, theme } = (p ?? {}) as Record<string, unknown>;
+    const entry = typeof p === 'string' ? { id: p } : ((p ?? {}) as Record<string, unknown>);
+    const { id, theme } = entry;
     if (typeof id !== 'string' || !id.trim()) throw new Error(`playlists[${i}].id is missing`);
-    if (typeof theme !== 'string' || !/^[a-z0-9-]+$/.test(theme)) {
+    if (theme !== undefined && (typeof theme !== 'string' || !/^[a-z0-9-]+$/.test(theme))) {
       throw new Error(`playlists[${i}].theme must be a lowercase slug like "restorative"`);
     }
     if (id.startsWith('PASTE_')) throw new Error(`playlists[${i}].id is still the placeholder`);
-    return { id: id.trim(), theme };
+    return theme ? { id: playlistIdFrom(id), theme } : { id: playlistIdFrom(id) };
   });
 }

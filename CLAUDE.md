@@ -8,7 +8,8 @@ Personal iPhone PWA listing YouTube yoga videos by theme and length. See README.
 - **Logic** is pure functions in `src/data/` (filters, sorting, buckets, stats) and `scripts/sync-lib.ts`, each with Vitest tests next to it. Put new logic there, not in components.
 - **UI:** React 19 + Tailwind v4. Colour tokens (`bg-card`, `text-muted`, `bg-accent`…) are CSS variables in `src/index.css` that switch for dark mode; use them, not raw colours. Hash routing in `src/router.ts`.
 - **Player:** official YouTube IFrame API only (`src/components/YouTubePlayer.tsx`). No downloading or stream extraction.
-- **Deploy:** `.github/workflows/deploy.yml` → GitHub Pages, `BASE_PATH=/<repo>/`. Use `import.meta.env.BASE_URL` for runtime asset URLs.
+- **Playlists:** `playlists.config.json` entries take an ID or share link; `theme` is optional and otherwise derived from the playlist title (`themeFromTitle` in `scripts/sync-lib.ts`).
+- **Deploy:** `.github/workflows/deploy.yml` → Cloudflare Pages with wrangler, from a private repo. Served at the domain root. `BASE_PATH` is supported if a subfolder host (e.g. GitHub Pages) is ever used; use `import.meta.env.BASE_URL` for runtime asset URLs.
 
 ## Rules for every change
 - `npm test` and `npm run build` pass.

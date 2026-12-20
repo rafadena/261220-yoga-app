@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { chunk, mergeLibrary, parseIsoDuration, validateConfig, type VideoDetails } from './sync-lib';
+import {
+  chunk,
+  mergeLibrary,
+  parseIsoDuration,
+  playlistIdFrom,
+  themeFromTitle,
+  validateConfig,
+  type VideoDetails,
+} from './sync-lib';
 
 describe('parseIsoDuration', () => {
   it.each([
@@ -73,5 +81,43 @@ describe('validateConfig', () => {
     expect(() => validateConfig({ playlists: [] })).toThrow();
     expect(() => validateConfig({ playlists: [{ id: 'PASTE_X', theme: 'yin' }] })).toThrow(/placeholder/);
     expect(() => validateConfig({ playlists: [{ id: 'PL1', theme: 'Yin Yoga' }] })).toThrow(/slug/);
+  });
+});
+
+describe('playlistIdFrom', () => {
+  it('takes bare IDs and share links', () => {
+    expect(playlistIdFrom('PLabc')).toBe('PLabc');
+    expect(playlistIdFrom('https://youtube.com/playlist?list=PLui6Eyny-UzyQxrCXkO2-Ap_ku_CxPs-5&si=CBl0Xcoj2soBFQ3l')).toBe(
+      'PLui6Eyny-UzyQxrCXkO2-Ap_ku_CxPs-5',
+    );
+    expect(playlistIdFrom('https://www.youtube.com/watch?v=abc&list=PLx')).toBe('PLx');
+    expect(() => playlistIdFrom('https://www.youtube.com/watch?v=abc')).toThrow();
+  });
+});
+
+describe('themeFromTitle', () => {
+  it.each([
+    ['Restorative Yoga', 'restorative'],
+    ['Yin Yoga for Hips', 'yin'],
+    ['Yoga Nidra & Sleep', 'meditation'],
+    ['Guided Meditations', 'meditation'],
+    ['Vinyasa Flow', 'vinyasa'],
+    ['Slow Flows', 'flow'],
+    ['Power Yoga', 'strength'],
+    ['Morning Yoga ☀️', 'morning'],
+    ['Bedtime Yoga', 'evening'],
+    ['Yoga for Runners', 'for-runners'],
+    ['Pilates Für Anfänger', 'pilates-fur-anfanger'],
+    ['🧘', 'other'],
+  ])('%s → %s', (title, theme) => expect(themeFromTitle(title)).toBe(theme));
+});
+
+describe('validateConfig without themes', () => {
+  it('accepts entries without a theme, plain strings and full URLs', () => {
+    expect(
+      validateConfig({
+        playlists: [{ id: 'PL1' }, 'https://youtube.com/playlist?list=PL2&si=x', { id: 'PL3', theme: 'yin' }],
+      }),
+    ).toEqual([{ id: 'PL1' }, { id: 'PL2' }, { id: 'PL3', theme: 'yin' }]);
   });
 });

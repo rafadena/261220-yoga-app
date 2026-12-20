@@ -5,6 +5,7 @@
  *   YT_API_KEY=… npm run sync
  *
  * Playlists must be Public or Unlisted: an API key cannot read private ones.
+ * A playlist without a "theme" in the config gets one from its title.
  * Uses about 1 quota unit per 50 videos; the free daily quota is 10,000.
  */
 import { readFile, writeFile } from 'node:fs/promises';
@@ -14,6 +15,7 @@ import {
   chunk,
   mergeLibrary,
   parseIsoDuration,
+  themeFromTitle,
   validateConfig,
   type Membership,
   type VideoDetails,
@@ -27,8 +29,8 @@ const outPath = fileURLToPath(new URL('public/videos.json', root));
 async function api<T>(path: string, params: Record<string, string>, key: string): Promise<T> {
   const url = new URL(`${API}/${path}`);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
-  url.searchParams.set('key', key);
-  const res = await fetch(url);
+  // Key in a header rather than the URL, so it never shows up in logs.
+  const res = await fetch(url, { headers: { 'X-goog-api-key': key } });
   if (!res.ok) {
     const body = await res.text();
     throw new Error(`YouTube API ${path} failed (${res.status}): ${body.slice(0, 400)}`);
@@ -39,6 +41,10 @@ async function api<T>(path: string, params: Record<string, string>, key: string)
 interface PlaylistItemsPage {
   nextPageToken?: string;
   items: { snippet: { publishedAt: string; resourceId: { videoId: string } } }[];
+}
+
+interface PlaylistsPage {
+  items: { id: string; snippet: { title: string; channelTitle: string } }[];
 }
 
 interface VideosPage {
@@ -59,9 +65,27 @@ async function main() {
   const key = process.env.YT_API_KEY;
   if (!key) throw new Error('Set YT_API_KEY (YouTube Data API v3 key).');
 
-  const playlists = validateConfig(JSON.parse(await readFile(configPath, 'utf8')));
-  const memberships: Membership[] = [];
+  const configured = validateConfig(JSON.parse(await readFile(configPath, 'utf8')));
 
+  // Look up every playlist's title: confirms it is readable (public or
+  // unlisted) and gives the theme for entries that don't name one.
+  const found = new Map<string, PlaylistsPage['items'][number]>();
+  for (const batch of chunk(configured.map((p) => p.id), 50)) {
+    const page = await api<PlaylistsPage>('playlists', { part: 'snippet', id: batch.join(','), maxResults: '50' }, key);
+    for (const item of page.items) found.set(item.id, item);
+  }
+  const missing = configured.filter((p) => !found.has(p.id));
+  if (missing.length) {
+    throw new Error(
+      `Can't read ${missing.map((p) => p.id).join(', ')}. Check the ID and that the playlist is Public or Unlisted, not Private.`,
+    );
+  }
+  const playlists = configured.map((p) => {
+    const info = found.get(p.id)!;
+    return { id: p.id, title: info.snippet.title, theme: p.theme ?? themeFromTitle(info.snippet.title) };
+  });
+
+  const memberships: Membership[] = [];
   for (const p of playlists) {
     let pageToken: string | undefined;
     let count = 0;
@@ -81,7 +105,7 @@ async function main() {
       }
       pageToken = page.nextPageToken;
     } while (pageToken);
-    console.log(`  ${p.theme.padEnd(14)} ${count} videos  (${p.id})`);
+    console.log(`  ${p.theme.padEnd(14)} ${String(count).padStart(3)} videos  "${p.title}"`);
   }
 
   const ids = [...new Set(memberships.map((m) => m.videoId))];
