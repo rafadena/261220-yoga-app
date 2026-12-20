@@ -33,8 +33,11 @@ const TITLE_KEYWORDS: [RegExp, string][] = [
   [/breath|pranayama/i, 'breathwork'],
   [/vinyasa/i, 'vinyasa'],
   [/\bflows?\b/i, 'flow'],
+  [/stress|anxiety|calm/i, 'stress-relief'],
+  [/total.?body|full.?body/i, 'total-body'],
+  [/mobility/i, 'mobility'],
   [/strength|power|\bcore\b|sculpt/i, 'strength'],
-  [/stretch|mobility|flexib/i, 'stretch'],
+  [/stretch|flexib/i, 'stretch'],
   [/morning|wake/i, 'morning'],
   [/evening|bedtime|sleep|night/i, 'evening'],
 ];

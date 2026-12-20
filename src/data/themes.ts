@@ -13,6 +13,9 @@ const KNOWN: Record<string, { label: string; color: string }> = {
   breathwork: { label: 'Breathwork', color: '#5fa3a3' },
   strength: { label: 'Strength', color: '#b5894a' },
   stretch: { label: 'Stretch', color: '#8fa25c' },
+  'stress-relief': { label: 'Stress relief', color: '#9a86b8' },
+  'total-body': { label: 'Total body', color: '#d08c60' },
+  mobility: { label: 'Mobility', color: '#5fa3a3' },
   morning: { label: 'Morning', color: '#d4a743' },
   evening: { label: 'Evening', color: '#6d7a9c' },
 };
