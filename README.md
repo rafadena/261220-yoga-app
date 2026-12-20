@@ -26,21 +26,17 @@ List them in `playlists.config.json`. Any **Public** or **Unlisted** playlist wo
 ### 2. Get a YouTube Data API key
 Google Cloud Console → create a project → APIs & Services → enable **YouTube Data API v3** → Credentials → **Create API key**. Restrict it to the YouTube Data API v3. It's free; a sync uses a few units of the 10,000-unit daily quota.
 
-### 3. Set up Cloudflare Pages (free; works with a private repo)
-1. Create a free Cloudflare account.
-2. Copy your **Account ID** from the dashboard home page (right-hand column, or under Workers & Pages).
-3. My Profile → API Tokens → **Create Token** → *Create custom token*, permission **Account · Cloudflare Pages · Edit**. Copy the token.
+### 3. Publish with GitHub Pages
+1. Keep the repo **public** (GitHub Pages is free for public repos). Nothing secret is in the code: the API key lives in a repository secret, which stays hidden.
+2. Repo → Settings → Secrets and variables → Actions → **New repository secret**: name `YT_API_KEY`, value your key.
+3. Repo → Settings → **Pages** → Source: **GitHub Actions**.
+4. Actions tab → **Sync videos and deploy** → Run workflow.
 
-### 4. Put the code in a private GitHub repo
-1. Push this folder to a new **private** GitHub repo.
-2. Repo → Settings → Secrets and variables → Actions → add three **repository secrets**: `YT_API_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
-3. Actions tab → **Sync videos and deploy** → Run workflow.
+The app appears at `https://<your-username>.github.io/<repo-name>/`. It re-syncs every night and on every push.
 
-The last lines of the deploy step print the site's address, normally `https://yoga-practice.pages.dev` (Cloudflare adds a suffix if that name is taken; change `PAGES_PROJECT` in `.github/workflows/deploy.yml` to pick another). It re-syncs every night and on every push. A nightly run takes about a minute of the 2,000 free Actions minutes a private repo gets per month.
+The site is reachable by anyone who has the address, like an unlisted video.
 
-The code stays private. The site itself is reachable by anyone who has the address, like an unlisted video. To lock it down, put it behind Cloudflare Access (Zero Trust, free for up to 50 people) and log in once on your phone.
-
-### 5. Install on your iPhone
+### 4. Install on your iPhone
 Open the address in **Safari** → Share → **Add to Home Screen**. It opens full-screen from its own icon, and the list works offline (playback needs internet).
 
 ## Day to day
